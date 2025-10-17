@@ -1,53 +1,243 @@
-# Getting Started with Create React App
+# 📚 Interactive Study Guide Quiz
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+An interactive, one-question-at-a-time quiz application built with React and TypeScript. Perfect for self-paced learning with immediate feedback and progress tracking. Designed for the GitHub Copilot Certification exam, but easily customizable for any subject.
 
-## Available Scripts
+## 🎯 Features
 
-In the project directory, you can run:
+- **One-Question-at-a-Time Format**: Focus on individual questions with instant feedback
+- **Domain Filtering**: Study by specific topics or domains
+- **Immediate Feedback**: See explanations right after answering
+- **Score Tracking**: Monitor your progress throughout the quiz
+- **Shuffled Questions & Choices**: Randomized order ensures you're really learning
+- **Incorrect Answer Review**: Automatically compiled summary of wrong answers at the end
+- **Reshuffle & Restart**: Multiple ways to practice with fresh randomization
 
-### `npm start`
+## 🚀 Quick Start
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Prerequisites
+- Node.js (v14+)
+- npm or yarn
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Installation
 
-### `npm test`
+```bash
+# Navigate to the project directory
+cd copilot-quiz
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+# Install dependencies
+npm install
 
-### `npm run build`
+# Start the development server
+npm start
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The application will open at [http://localhost:3000](http://localhost:3000)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Build for Production
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm run build
+```
 
-### `npm run eject`
+## 📖 Using the Quiz
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. **Select a Domain** (optional): Filter questions by topic using the dropdown
+2. **Answer Questions**: Click to select an answer option
+3. **Check Your Answer**: Click "Check answer" to see if you're correct
+4. **Review Explanation**: Read the explanation for each question
+5. **Move to Next**: Click "Next" to continue
+6. **Review Incorrect Answers**: After finishing, see a summary of wrong answers
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Buttons & Controls
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- **Reshuffle**: Randomize questions and choices again
+- **Restart**: Return to the first question (keeps current shuffle order)
+- **Try Again (reshuffle)**: After finishing, shuffle everything and start over
+- **Restart (same order)**: After finishing, restart with the same question order
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+---
 
-## Learn More
+## 🛠️ Creating Your Own Study Guide
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+This application makes it easy to create custom study guides using AI tools like GitHub Copilot. Here's how:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Step 1: Gather Your Study Material
 
-### Code Splitting
+Start with source material like:
+- Official documentation
+- Course materials or textbooks
+- Training videos or transcripts
+- Study guides or syllabi
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Step 2: Use AI to Generate Questions
+
+Use GitHub Copilot, ChatGPT, or Claude to help create questions. Here's an example prompt:
+
+```
+I have the following study material on [TOPIC]:
+
+[Paste your material here]
+
+Please generate 5-10 multiple-choice questions that:
+1. Cover key concepts and learning objectives
+2. Have 4 possible answers each
+3. Include one clearly correct answer
+4. Avoid trick questions or ambiguous wording
+5. Come with a brief explanation of why the answer is correct
+
+Format the output as a JSON array with objects containing:
+- question: string
+- choices: array of 4 strings
+- answer: index (0-3) of the correct choice
+- explanation: string
+```
+
+### Step 3: Organize into Domains
+
+Group related questions into learning domains/topics. For example:
+- Domain 1: Fundamentals
+- Domain 2: Advanced Concepts
+- Domain 3: Best Practices
+- etc.
+
+### Step 4: Add Questions to the Quiz
+
+Open `src/App.tsx` and locate the `QUESTION_BANK` array. Add your questions following this structure:
+
+```typescript
+{
+  id: "unique-id",
+  domain: "Your Domain Name",
+  question: "Your question text here?",
+  choices: [
+    "Option A",
+    "Option B",
+    "Option C",
+    "Option D"
+  ],
+  answer: 1,  // Index of correct answer (0-3)
+  explanation: "Why this is the correct answer and what you should understand..."
+}
+```
+
+### Step 5: Test and Refine
+
+1. Run `npm start` to test your quiz
+2. Go through all questions and verify answers are correct
+3. Use the "Review incorrect answers" section to catch any mistakes
+4. Refine questions that seem ambiguous or unclear
+5. Add more questions as needed
+
+### Step 6: Deploy (Optional)
+
+To share your study guide:
+
+```bash
+npm run build
+# Deploy the build/ folder to GitHub Pages, Netlify, Vercel, or any static host
+```
+
+---
+
+## 📋 Example: Using Copilot to Generate Questions
+
+### Prompt Template
+
+```
+Based on this study material, create multiple-choice questions:
+
+[MATERIAL]
+
+Requirements:
+- Generate 10 questions covering key concepts
+- Each question has 4 distinct options
+- The correct answer should be defensible but not obvious
+- Include a brief explanation (1-2 sentences) explaining the correct answer
+- Organize questions into learning domains
+
+Output format (JSON):
+{
+  "domain": "Domain Name",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Question text?",
+      "choices": ["A", "B", "C", "D"],
+      "answer": 0,
+      "explanation": "Why A is correct..."
+    }
+  ]
+}
+```
+
+### Tips for Better AI-Generated Questions
+
+1. **Be Specific**: Provide context and learning objectives
+2. **Show Examples**: Include sample questions you like to guide style
+3. **Iterate**: Ask Copilot to refine questions that seem unclear
+4. **Validate Answers**: Always double-check that the marked answer is actually correct
+5. **Diversify Difficulty**: Mix easy questions to build confidence with harder ones to challenge deeper understanding
+6. **Vary Question Types**: Use "which statement", "why", "what", "how" differently
+7. **Avoid Negatives**: Don't use "which is NOT true" unless necessary
+
+---
+
+## 🔧 Customization
+
+### Change Quiz Styling
+
+The quiz uses Tailwind CSS. Modify styles in:
+- `src/index.css` - Global styles
+- `src/App.css` - Component-specific styles
+- Component files in `src/components/ui/`
+
+### Modify Question Bank Structure
+
+Edit the `QUESTION_BANK` constant in `src/App.tsx` to add or remove fields.
+
+### Add New Features
+
+Some ideas:
+- Time-based challenges (answer all questions in X seconds)
+- Difficulty levels
+- Question categories with progress tracking
+- Export results as PDF
+- Spaced repetition system
+- Leaderboard/scoring system
+
+---
+
+## 📦 Built With
+
+- **React 19** - UI library
+- **TypeScript** - Type-safe JavaScript
+- **Tailwind CSS** - Utility-first CSS
+- **Framer Motion** - Smooth animations
+- **Lucide React** - Icon library
+
+## 📄 License
+
+This project is open source and available for educational use.
+
+## 💡 Tips for Effective Learning
+
+1. **Answer Honestly**: Don't peek at the explanation before checking
+2. **Review Thoroughly**: Read explanations even for correct answers
+3. **Reshuffle Regularly**: Test your knowledge with different orderings
+4. **Track Progress**: Monitor improvement over multiple attempts
+5. **Deep Learning**: Use the review section to study weak areas
+6. **Spaced Practice**: Return to the quiz days or weeks later
+
+---
+
+## 🤝 Contributing
+
+Found a mistake in a question? Have a better explanation? Feel free to improve the study guide!
+
+---
+
+Happy studying! 🎓
+
 
 ### Analyzing the Bundle Size
 
